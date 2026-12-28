@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HegelGPT</title>
+<meta name="description" content="Describe a situation and receive a passage from G.W.F. Hegel.">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>HegelGPT</h1>
+  </header>
+
+  <hr>
+
+  <form id="consult-form" autocomplete="off">
+    <label for="situation">Describe your situation, problem, or question:</label>
+    <textarea id="situation" name="situation" rows="5" maxlength="2000" spellcheck="true"></textarea>
+    <p class="buttons">
+      <button type="submit" id="consult-button">Consult</button>
+      <button type="button" id="random-button">Random passage</button>
+    </p>
+  </form>
+
+  <noscript>
+    <p class="notice">HegelGPT needs JavaScript to run its small language model in your browser.</p>
+  </noscript>
+
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+
+  <section id="result" class="result" aria-live="polite" hidden>
+    <blockquote id="quote-text"></blockquote>
+    <p class="attribution">&mdash; G.W.F. Hegel, <cite id="quote-work"></cite></p>
+  </section>
+
+  <hr>
+
+  <footer>
+    <p>You are visitor no. <span id="visit-count" title="Counted locally in this browser.">000001</span>.</p>
+  </footer>
+</main>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

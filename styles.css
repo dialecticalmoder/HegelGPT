@@ -1,0 +1,195 @@
+/* HegelGPT — warm paper and ink, plain HTML-era layout. */
+
+:root {
+  --paper: #efe7d5;
+  --paper-light: #faf5e9;
+  --ink: #241c15;
+  --ink-soft: #5d5144;
+  --oxblood: #7a2b1c;
+  --oxblood-dark: #591c11;
+  --rule: #b9aa8d;
+  --field: #fffdf7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+main {
+  width: min(100% - 2rem, 44rem);
+  margin: 2.75rem auto;
+  padding: 2rem 2.5rem 1.25rem;
+  background: var(--paper-light);
+  border: 1px solid var(--rule);
+}
+
+h1 {
+  margin: 0;
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-size: clamp(2.5rem, 7vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+}
+
+hr {
+  margin: 1.25rem 0 1.5rem;
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+
+label {
+  display: block;
+  margin-bottom: 0.45rem;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 7.5rem;
+  padding: 0.65rem 0.75rem;
+  color: var(--ink);
+  background: var(--field);
+  border: 1px solid var(--ink-soft);
+  border-radius: 0;
+  font: inherit;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+textarea:focus,
+button:focus-visible {
+  outline: 2px solid var(--oxblood);
+  outline-offset: 2px;
+}
+
+.buttons {
+  margin: 0.85rem 0 0;
+}
+
+button {
+  margin: 0 0.45rem 0.35rem 0;
+  padding: 0.42rem 1.05rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  font: inherit;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: #e6d8be;
+}
+
+button[type="submit"] {
+  color: var(--paper-light);
+  background: var(--oxblood);
+  border-color: var(--oxblood);
+}
+
+button[type="submit"]:hover:not(:disabled) {
+  background: var(--oxblood-dark);
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.status {
+  min-height: 1.6em;
+  margin: 1rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.98rem;
+  font-style: italic;
+}
+
+.status.error {
+  color: var(--oxblood-dark);
+  font-style: normal;
+}
+
+.status.note {
+  font-style: normal;
+}
+
+.notice {
+  margin: 1rem 0 0;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--oxblood);
+  color: var(--oxblood-dark);
+}
+
+.result {
+  margin: 1.25rem 0 1.75rem;
+}
+
+blockquote {
+  margin: 0;
+  padding: 0 0 0 1.15rem;
+  border-left: 3px solid var(--oxblood);
+  font-size: 1.36rem;
+  line-height: 1.55;
+}
+
+.attribution {
+  margin: 0.85rem 0 0;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  text-align: right;
+}
+
+.attribution cite {
+  color: var(--ink);
+  font-style: italic;
+}
+
+footer {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+a {
+  color: var(--oxblood);
+  text-decoration: underline;
+}
+
+a:hover {
+  color: var(--oxblood-dark);
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 1.06rem;
+  }
+
+  main {
+    width: 100%;
+    margin: 0;
+    padding: 1.5rem 1.25rem 1rem;
+    border: 0;
+  }
+
+  blockquote {
+    font-size: 1.22rem;
+  }
+}
