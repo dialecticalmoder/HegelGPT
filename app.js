@@ -9,24 +9,8 @@ const statusEl = document.getElementById('status');
 const resultEl = document.getElementById('result');
 const quoteTextEl = document.getElementById('quote-text');
 const quoteWorkEl = document.getElementById('quote-work');
-const visitCountEl = document.getElementById('visit-count');
 
 const MODEL_ID = 'Xenova/all-MiniLM-L6-v2';
-const VISIT_KEY = 'hegelgpt.visits';
-
-/* ---------------------------------------------------------------- counter */
-
-(function showVisitCount() {
-  let count = 1;
-  try {
-    const previous = Number.parseInt(window.localStorage.getItem(VISIT_KEY) || '0', 10);
-    count = Number.isFinite(previous) && previous > 0 ? previous + 1 : 1;
-    window.localStorage.setItem(VISIT_KEY, String(count));
-  } catch (error) {
-    // Storage can be blocked; the page still works, the counter just stays at 1.
-  }
-  visitCountEl.textContent = String(count).padStart(6, '0');
-})();
 
 /* ------------------------------------------------------------- message UI */
 
